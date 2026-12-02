@@ -2,8 +2,7 @@ import cv2
 import numpy as np
 import math
 
-print("catherine rascon = 0072")
-
+# catherine eileen huerta rascon NC = 0072
 # =========================================================================
 # CARGA DE CLASIFICADORES EN CASCADA PRE-ENTRENADOS (Paso 3 de la guía)
 # =========================================================================
@@ -15,23 +14,21 @@ eyes_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_eye.xm
 face_cascade_alt = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_alt2.xml')
 eyes_cascade_glasses = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_eye_tree_eyeglasses.xml')
 
-# Lista explícita con las dos imágenes solicitadas
-imagenes = ["piloto.jpg", "astronauta.jpg"]
+# Nombre de la única imagen solicitada
+nombre_archivo = "Niels Bohr.jpg"
+base = nombre_archivo.split(".")[0]
 
-for nombre_archivo in imagenes:
-    base = nombre_archivo.split(".")[0]
-    print(f"\n{'='*60}")
-    print(f"[0072] INICIANDO PROCESAMIENTO DE IMAGEN: {nombre_archivo}")
-    print(f"{'='*60}")
+print(f"\n{'='*60}")
+print(f"[0072] INICIANDO PROCESAMIENTO DE IMAGEN: {nombre_archivo}")
+print(f"{'='*60}")
 
-    # =========================================================================
-    # 1. CARGA DE IMÁGENES (Color y aislamiento de canales BGR)
-    # =========================================================================
-    img_color = cv2.imread(nombre_archivo, cv2.IMREAD_COLOR)
-    if img_color is None:
-        print(f"[0072] ERROR: No se encontró el archivo '{nombre_archivo}' en la carpeta.")
-        continue
-
+# =========================================================================
+# 1. CARGA DE IMÁGENES (Color y aislamiento de canales BGR)
+# =========================================================================
+img_color = cv2.imread(nombre_archivo, cv2.IMREAD_COLOR)
+if img_color is None:
+    print(f"[0072] ERROR: No se encontró el archivo '{nombre_archivo}' en la carpeta.")
+else:
     print(f"[0072] 1a. Carga a color ({nombre_archivo}) -> Dimensiones (alto, ancho, canales): {img_color.shape}")
     cv2.imshow(f"0072 - 1a. Original ({nombre_archivo})", img_color)
     cv2.waitKey(0)
@@ -178,7 +175,8 @@ for nombre_archivo in imagenes:
     print(f"[0072] 7. Normalización ({nombre_archivo}) -> Visual guardada y tensor NN listo:")
     print(f"       Shape: {img_nn_ready.shape} | Media por canal: {np.round(np.mean(img_nn_ready, axis=(0, 1)), 4)} | Std: {np.round(np.std(img_nn_ready, axis=(0, 1)), 4)}")
 
-    # Cerrar las ventanas de la imagen actual antes de pasar a la siguiente
+    # Cerrar las ventanas de la imagen
     cv2.destroyAllWindows()
 
-print("\n[0072] Proceso finalizado exitosamente para piloto.jpg y astronauta.jpg.")
+print(f"\n[0072] Proceso finalizado exitosamente para {nombre_archivo}.")
+print("catherine rascon = 0072")
